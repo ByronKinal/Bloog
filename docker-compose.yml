@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: blog-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Back_Blog/Dockerfile
+    container_name: blog-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./Back_Blog/.env.docker
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Front_Blog/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:3000/blog/v1
+    container_name: blog-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

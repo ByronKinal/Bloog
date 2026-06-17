@@ -1,0 +1,8 @@
+{
+  "name": "blog1-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter backend --filter frontend dev"
+  }
+}
